@@ -1,0 +1,517 @@
+
+/* =========================================
+   1. CONFIGURAÇÕES GERAIS
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap');
+
+:root {
+    --verde: #173D2D;
+    --verde-escuro: #10291F;
+    --dourado: #C28B43;
+    --dourado-claro: #E5B96F;
+    --creme: #FAF8F3;
+    --branco: #FFFFFF;
+    --texto: #30332F;
+    --cinza: #777B76;
+
+    --sombra: 0 10px 35px rgba(0, 0, 0, 0.07);
+
+    --radius: 16px;
+    --largura: 1200px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--creme);
+    color: var(--texto);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+/* =========================================
+   2. CABEÇALHO E NAVEGAÇÃO
+========================================= */
+
+.header {
+    width: 100%;
+    background: var(--branco);
+    position: relative;
+    z-index: 10;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.04);
+}
+
+.header-container {
+    width: min(92%, var(--largura));
+    min-height: 86px;
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--verde);
+    white-space: nowrap;
+}
+
+.logo span {
+    color: var(--dourado);
+}
+
+.menu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 35px;
+}
+
+.menu a {
+    position: relative;
+    color: var(--texto);
+    font-size: 15px;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.menu a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -7px;
+
+    width: 0;
+    height: 2px;
+
+    background: var(--dourado);
+    transition: width 0.3s ease;
+}
+
+.menu a:hover {
+    color: var(--dourado);
+}
+
+.menu a:hover::after {
+    width: 100%;
+}
+
+.btn-header {
+    background: var(--verde);
+    color: var(--branco);
+
+    padding: 13px 24px;
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    white-space: nowrap;
+    transition: all 0.3s ease;
+}
+
+.btn-header:hover {
+    background: var(--dourado);
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(194, 139, 67, 0.25);
+}
+
+
+/* =========================================
+   3. BANNER PRINCIPAL
+========================================= */
+
+.banner {
+    width: 100%;
+    min-height: 580px;
+
+    display: flex;
+    align-items: center;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(12, 29, 21, 0.88) 0%,
+            rgba(12, 29, 21, 0.65) 48%,
+            rgba(12, 29, 21, 0.15) 100%
+        ),
+        url("https://images.unsplash.com/photo-1555939594-58d7cb561ad1")
+        center / cover no-repeat;
+
+    padding: 80px 4%;
+}
+
+.banner-conteudo {
+    width: min(100%, var(--largura));
+    margin: 0 auto;
+    color: var(--branco);
+}
+
+.subtitulo {
+    display: inline-block;
+
+    color: var(--dourado-claro);
+    font-size: 13px;
+    font-weight: 700;
+
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.banner h1 {
+    max-width: 650px;
+
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 5vw, 62px);
+    line-height: 1.13;
+
+    margin-bottom: 23px;
+}
+
+.banner p {
+    max-width: 530px;
+
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 17px;
+    line-height: 1.8;
+
+    margin-bottom: 32px;
+}
+
+.botao-banner {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--dourado);
+    color: var(--branco);
+
+    padding: 16px 29px;
+    border-radius: 8px;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    transition: all 0.3s ease;
+}
+
+.botao-banner:hover {
+    background: var(--branco);
+    color: var(--verde);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+}
+
+
+/* =========================================
+   4. SEÇÃO SOBRE
+========================================= */
+
+.sobre {
+    width: min(90%, 850px);
+    margin: 0 auto;
+
+    padding: 100px 20px;
+    text-align: center;
+}
+
+.sobre h2 {
+    max-width: 700px;
+    margin: 0 auto 22px;
+
+    font-family: 'Playfair Display', serif;
+    color: var(--verde);
+
+    font-size: clamp(30px, 4vw, 42px);
+    line-height: 1.25;
+}
+
+.sobre p {
+    max-width: 700px;
+    margin: 0 auto;
+
+    color: var(--cinza);
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+
+/* =========================================
+   5. SEÇÃO DE DESTAQUES
+========================================= */
+
+.destaques {
+    width: min(92%, var(--largura));
+    margin: 0 auto;
+
+    padding: 40px 0 110px;
+    text-align: center;
+}
+
+.destaques h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--verde);
+
+    font-size: clamp(27px, 3.5vw, 38px);
+    margin-bottom: 45px;
+}
+
+.destaques-container {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+
+    width: 100%;
+}
+
+.destaque-card {
+    background: var(--branco);
+
+    padding: 42px 28px;
+    border-radius: var(--radius);
+
+    border: 1px solid rgba(23, 61, 45, 0.06);
+
+    box-shadow: var(--sombra);
+
+    transition: transform 0.35s ease,
+                box-shadow 0.35s ease,
+                border-color 0.35s ease;
+}
+
+.destaque-card:hover {
+    transform: translateY(-9px);
+
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.10);
+
+    border-color: rgba(194, 139, 67, 0.35);
+}
+
+.destaque-card span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 68px;
+    height: 68px;
+
+    background: #F7F1E7;
+    border-radius: 50%;
+
+    font-size: 31px;
+    margin-bottom: 22px;
+}
+
+.destaque-card h3 {
+    color: var(--verde);
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.destaque-card p {
+    color: var(--cinza);
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   6. CHAMADA PARA PEDIDOS
+========================================= */
+
+.chamada {
+    background:
+        linear-gradient(
+            135deg,
+            var(--verde),
+            var(--verde-escuro)
+        );
+
+    color: var(--branco);
+    text-align: center;
+
+    padding: 85px 20px;
+}
+
+.chamada h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 4vw, 42px);
+    margin-bottom: 15px;
+}
+
+.chamada p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+
+/* =========================================
+   7. RODAPÉ
+========================================= */
+
+.footer {
+    background: #0B2017;
+    color: var(--branco);
+    padding: 45px 20px;
+    text-align: center;
+}
+
+.footer-container {
+    width: min(92%, var(--largura));
+    margin: 0 auto;
+}
+
+.footer h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.footer p {
+    color: rgba(255, 255, 255, 0.75);
+    margin-bottom: 18px;
+}
+
+.footer span {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 13px;
+}
+
+
+/* =========================================
+   8. RESPONSIVIDADE - TABLETS
+========================================= */
+
+@media (max-width: 900px) {
+
+    .header-container {
+        gap: 20px;
+    }
+
+    .menu {
+        gap: 18px;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .btn-header {
+        padding: 11px 16px;
+    }
+
+    .banner {
+        min-height: 500px;
+    }
+
+    .destaques-container {
+        gap: 18px;
+    }
+
+    .destaque-card {
+        padding: 32px 18px;
+    }
+
+}
+
+
+/* =========================================
+   9. RESPONSIVIDADE - CELULARES
+========================================= */
+
+@media (max-width: 600px) {
+
+    .header-container {
+        width: 90%;
+        padding: 20px 0;
+
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .menu {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 15px 22px;
+    }
+
+    .menu a {
+        font-size: 14px;
+    }
+
+    .banner {
+        min-height: 500px;
+        padding: 65px 7%;
+
+        background-position: 60% center;
+    }
+
+    .banner h1 {
+        font-size: 39px;
+    }
+
+    .banner p {
+        font-size: 15px;
+    }
+
+    .sobre {
+        padding: 70px 10px;
+    }
+
+    .sobre h2 {
+        font-size: 30px;
+    }
+
+    .sobre p {
+        font-size: 15px;
+    }
+
+    .destaques {
+        padding: 30px 0 75px;
+    }
+
+    .destaques-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .destaque-card {
+        padding: 32px 25px;
+    }
+
+    .chamada {
+        padding: 65px 20px;
+    }
+
+}

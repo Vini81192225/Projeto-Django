@@ -1,0 +1,52 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Meu Restaurante | Sabor e Qualidade</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="header-container">
+
+            <a href="{% url 'home' %}" class="logo">
+                Meu <span>Restaurante.</span>
+            </a>
+
+            <nav class="menu">
+                <a href="{% url 'home' %}">Início</a>
+                <a href="{% url 'cardapio' %}">Cardápio</a>
+                <a href="#sobre">Sobre nós</a>
+                <a href="#contato">Contato</a>
+            </nav>
+
+            <a href="{% url 'cardapio' %}" class="btn-header">
+                Fazer pedido
+            </a>
+
+        </div>
+    </header>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer class="footer" id="contato">
+        <div class="footer-container">
+            <h3>Meu Restaurante.</h3>
+            <p>Uma experiência de sabor em cada pedido.</p>
+            <span>© 2026 Meu Restaurante. Todos os direitos reservados.</span>
+        </div>
+    </footer>
+
+</body>
+</html>

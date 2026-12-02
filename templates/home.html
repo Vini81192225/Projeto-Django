@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<section class="banner">
+    <div class="banner-conteudo">
+        <span class="subtitulo">Bem-vindo ao nosso restaurante</span>
+
+        <h1>
+            Uma experiencia de sabor em cada pedido.
+        </h1>
+
+        <p>
+            Ingredientes selecionados, pratos deliciosos
+            e muito carinho em cada preparo.
+        </p>
+
+          <a href="{% url 'cardapio' %}" class="botao-banner">
+            Conhecer nosso cardápio
+        </a>
+
+    </div>
+
+</section>
+
+<section class="sobre" id="sobre">
+
+    <h2>Mais que uma refeição, uma experiência!</h2>
+
+    <p>
+        Nosso restaurante nasceu para proporcionar
+        momentos especiais através da gastronomia.
+        Aqui, qualidade e sabor caminham juntos.
+    </p>
+
+</section>
+
+
+<section class="destaques">
+
+    <h2>Por que escolher nosso restaurante?</h2>
+
+    <div class="destaques-container">
+
+        <article class="destaque-card">
+            <span>🍔</span>
+            <h3>Qualidade</h3>
+            <p>Ingredientes selecionados para você.</p>
+        </article>
+
+        <article class="destaque-card">
+            <span>❤️</span>
+            <h3>Dedicação</h3>
+            <p>Preparamos cada pedido com carinho.</p>
+        </article>
+
+        <article class="destaque-card">
+            <span>🚀</span>
+            <h3>Agilidade</h3>
+            <p>Facilidade para realizar seu pedido.</p>
+        </article>
+
+    </div>
+
+</section>
+
+
+<section class="chamada">
+
+    <h2>Está com fome?</h2>
+
+    <p>Conheça nossas opções e escolha seu prato favorito.</p>
+
+    <a href="{% url 'cardapio' %}" class="botao-banner">
+        Fazer meu pedido
+    </a>
+
+</section>
+
+{% endblock %}
